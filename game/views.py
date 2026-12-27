@@ -31,8 +31,8 @@ class GameListView(ListView):
 
                 if games_list:
                     context['games_count'] = len(games_list)
-                    total_time = sum([game['time'] for game in games_list])
-                    context['avg_time'] = round(total_time / context['games_count'], 2)
+                    context['total_time'] = round(sum([game['time'] for game in games_list]))
+                    context['avg_time'] = round(context['total_time'] / context['games_count'], 1)
 
                     game_time_stat = {
                         '250 часов': {'count': 0, 'percent': 0},
